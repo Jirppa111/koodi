@@ -1,19 +1,16 @@
-class Maksukortti:
-    def __init__(self, alkusaldo: float):
-        self.saldo = alkusaldo
-
-    def syo_edullisesti(self):
-        if self.saldo >= 2.60:
-            self.saldo -= 2.60
-
-    def syo_maukkaasti(self):
-        if self.saldo >= 4.60:
-            self.saldo -= 4.60
-
-    def lataa_rahaa(self, lisays: float):
-        if lisays < 0:
-            raise ValueError("Kortille ei voi ladata negatiivista summaa")
-        self.saldo += lisays
-
-    def __str__(self):
-        return f"Kortilla on rahaa {self.saldo:.1f} euroa"
+name: Maksukortin yksikkötestit
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  testit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Asenna pytest
+        run: python -m pip install pytest
+      - name: Aja saldotestit
+        run: python -m pytest -v test_saldo.py
